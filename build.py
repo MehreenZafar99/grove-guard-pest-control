@@ -164,9 +164,9 @@ def option_tags(options: list[str]) -> str:
 
 def estimate_form(source_page: str = "/", options: list[str] | None = None) -> str:
     opts = option_tags(options or PEST_OPTIONS)
-    return f"""    <form id="estimate" class="form-card" action="{{{{FORM_ACTION_URL}}}}" method="post">
+    return f"""    <form id="estimate" class="form-card" action="tel:+16303898345" onsubmit="window.location.href='tel:+16303898345';return false;">
       <h2>Get your free estimate</h2>
-      <p class="sub">Tell us what you are seeing. We will call or text you back.</p>
+      <p class="sub">Call now for a free estimate. We answer the phone.</p>
       <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
       <input type="hidden" name="source_page" value="{source_page}">
       <div class="field">
@@ -203,14 +203,14 @@ def estimate_form(source_page: str = "/", options: list[str] | None = None) -> s
         <textarea id="f-details" name="details"></textarea>
       </div>
       <label class="consent"><input type="checkbox" name="consent" required><span>I agree to be contacted about my request by call, text or email.</span></label>
-      <button class="btn btn--gold btn--lg" type="submit">Request my free estimate</button>
+      <button class="btn btn--gold btn--lg" type="submit" formnovalidate>Call (630) 389-8345</button>
       <p class="form-note">Prefer to talk? Call <a href="tel:+16303898345">(630) 389-8345</a></p>
     </form>"""
 
 
 def contact_form() -> str:
     opts = option_tags(CONTACT_PEST_OPTIONS)
-    return f"""    <form id="estimate" class="form-card" action="{{{{FORM_ACTION_URL}}}}" method="post">
+    return f"""    <form id="estimate" class="form-card" action="tel:+16303898345" onsubmit="window.location.href='tel:+16303898345';return false;">
       <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
       <input type="hidden" name="source_page" value="/contact/">
       <div class="field">
@@ -260,7 +260,7 @@ def contact_form() -> str:
         </select>
       </div>
       <label class="consent"><input type="checkbox" name="consent" required><span>I agree to be contacted about my request by call, text or email.</span></label>
-      <button class="btn btn--gold btn--lg" type="submit">Request My Free Estimate</button>
+      <button class="btn btn--gold btn--lg" type="submit" formnovalidate>Call (630) 389-8345</button>
     </form>"""
 
 
