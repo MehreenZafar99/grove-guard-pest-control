@@ -308,3 +308,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .callbar{grid-template-columns:1fr 1fr 1fr}
 }
 
+.content-figure{margin:1.4em 0 1.6em;padding:0;border:0}
+.content-figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#fff}
+.guide-grid{display:grid;gap:14px;margin:1em 0 0}
+.guide-grid a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:inherit;font-weight:700}
+.guide-grid a span{display:block;margin-top:.35em;font-weight:400;color:var(--slate)}
+@media (min-width:900px){
+  .guide-grid{grid-template-columns:1fr 1fr}
+}
+

@@ -9,7 +9,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SITE_URL = "https://pestcontroldownersgroveil.com"
-OG_IMAGE_URL = f"{SITE_URL}/assets/hero-pest-control.webp"
+DEFAULT_OG_IMAGE = f"{SITE_URL}/assets/og-home.webp"
+LOGO_URL = f"{SITE_URL}/assets/logo-grove-guard.webp"
+BUSINESS_NAME = "Grove Guard Pest Control"
 SMS_HREF = "sms:+16303898345"
 PHONE_HREF = "tel:+16303898345"
 
@@ -63,8 +65,21 @@ INNER_CSS = """
 .header-actions{display:none;align-items:center;gap:10px}
 .header-text{background:#fff;color:var(--ink);border:2px solid var(--ink)}
 .side-card .btn + .btn{margin-top:10px}
+.content-figure{margin:1.4em 0 1.6em;padding:0;border:0}
+.content-figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#fff}
+.blog-list{display:grid;gap:18px;margin:1.2em 0 0;padding:0;list-style:none}
+.blog-list li{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.blog-list a.card-link{display:grid;gap:0;text-decoration:none;color:inherit}
+.blog-list img{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover}
+.blog-list .card-body{padding:16px 18px 18px}
+.blog-list h3{margin:0 0 .45em;font-size:1.15rem}
+.blog-list p{margin:0;color:var(--slate)}
+.guide-grid{display:grid;gap:14px;margin:1em 0 0}
+.guide-grid a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:inherit;font-weight:700}
+.guide-grid a span{display:block;margin-top:.35em;font-weight:400;color:var(--slate)}
 @media (min-width:900px){
   .header-actions{display:inline-flex}
+  .guide-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:899px){
   .callbar{grid-template-columns:1fr 1fr 1fr}
@@ -73,11 +88,12 @@ INNER_CSS = """
 
 NOTE_RE = re.compile(r"[ \t]*\*\([^)]*\)\*")
 HREF_RE = re.compile(r'href="(/[^"]*)"')
+IMG_LINE_RE = re.compile(r"^!\[([^\]]*)\]\(([^)]+)\)$")
 TOKEN_PLAIN = [
-    ("[Business Name]", "{{BUSINESS_NAME}}"),
+    ("[Business Name]", BUSINESS_NAME),
     ("[Email]", "contact@pestcontroldownersgroveil.com"),
-    ("[Date]", "{{EFFECTIVE_DATE}}"),
-    ("[License number]", "{{LICENSE_NUMBER}}"),
+    ("[Date]", "December 7, 2026"),
+    ("[License number]", "Illinois licensed"),
 ]
 
 PEST_OPTIONS = [
@@ -405,6 +421,15 @@ def lines_to_html(lines: list[str], *, skip_buttons: bool = False) -> str:
             i += 1
             continue
 
+        img = IMG_LINE_RE.fullmatch(raw)
+        if img:
+            alt, src = img.group(1), img.group(2)
+            out.append(
+                f'      <figure class="content-figure"><img src="{src}" alt="{alt}" loading="lazy" decoding="async" width="1200" height="800"></figure>'
+            )
+            i += 1
+            continue
+
         lh = linked_heading(raw)
         if lh:
             out.append(f'      <h3><a href="{slash_path(lh.group(2))}">{lh.group(1)}</a></h3>')
@@ -513,7 +538,10 @@ def parse_markdown(path: Path) -> dict:
     i = 0
     while i < len(lines):
         s = lines[i].strip()
-        m = re.match(r"\*\*(URL|SEO Title|Meta Description):\*\*\s*(.*)$", s)
+        m = re.match(
+            r"\*\*(URL|SEO Title|Meta Description|OG Image|Feature Image|Feature Alt|DatePublished):\*\*\s*(.*)$",
+            s,
+        )
         if m:
             key, val = m.group(1), m.group(2).strip().strip("`")
             meta[key] = val
@@ -533,7 +561,14 @@ def parse_markdown(path: Path) -> dict:
 
     url = meta["URL"].strip()
     slug = url.strip("/")
-    kind = slug  # contact, about, services, etc.
+    kind = slug.split("/")[0] if "/" in slug else slug
+    og = meta.get("OG Image", "/assets/og-home.webp")
+    if not og.startswith("http"):
+        og_url = f"{SITE_URL}{og if og.startswith('/') else '/' + og}"
+    else:
+        og_url = og
+    feature = meta.get("Feature Image", "")
+    feature_alt = meta.get("Feature Alt", meta.get("H1", ""))
 
     return {
         "slug": slug,
@@ -545,10 +580,15 @@ def parse_markdown(path: Path) -> dict:
         "sections": sections,
         "kind": kind,
         "path": path.name,
+        "og_image": og_url,
+        "feature_image": feature,
+        "feature_alt": apply_plain_tokens(feature_alt).replace("[Phone]", "(630) 389-8345"),
+        "date_published": meta.get("DatePublished", ""),
+        "is_blog_post": slug.startswith("blog/") and slug != "blog",
     }
 
 
-NO_CTA = {"contact", "privacy-policy", "terms"}
+NO_CTA = {"contact", "free-estimate", "privacy-policy", "terms"}
 NO_BREADCRUMB = {"privacy-policy", "terms"}
 
 
@@ -591,6 +631,11 @@ def breadcrumb_label(h1: str) -> str:
 def breadcrumb_items(slug: str, h1: str) -> list[tuple[str, str | None]]:
     label = breadcrumb_label(h1)
     items: list[tuple[str, str | None]] = [("Home", "/")]
+    if slug == "blog" or slug.startswith("blog/"):
+        if slug != "blog":
+            items.append(("Blog", "/blog/"))
+        items.append((label, None))
+        return items
     if is_naperville_service(slug):
         items.append(("Naperville", "/pest-control-naperville-il/"))
         items.append((label, None))
@@ -606,6 +651,28 @@ def breadcrumb_items(slug: str, h1: str) -> list[tuple[str, str | None]]:
         return items
     items.append((label, None))
     return items
+
+
+def article_jsonld(page: dict) -> str:
+    data = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "@id": f"{SITE_URL}/{page['slug']}/#article",
+        "headline": plain_text(page["h1"]),
+        "description": page["description"],
+        "image": page["og_image"],
+        "datePublished": page.get("date_published") or date.today().isoformat(),
+        "dateModified": date.today().isoformat(),
+        "author": {"@type": "Organization", "name": BUSINESS_NAME},
+        "publisher": {
+            "@type": "Organization",
+            "name": BUSINESS_NAME,
+            "logo": {"@type": "ImageObject", "url": LOGO_URL},
+        },
+        "mainEntityOfPage": f"{SITE_URL}/{page['slug']}/",
+    }
+    dumped = json.dumps(data, indent=2, ensure_ascii=False)
+    return f'<script type="application/ld+json">\n{dumped}\n</script>'
 
 
 def breadcrumbs_html(items: list[tuple[str, str | None]]) -> str:
@@ -661,9 +728,17 @@ def render_page(page: dict, chrome: dict) -> str:
     desc = page["description"]
     h1 = page["h1"]
     kind = page["kind"]
+    og_image = page.get("og_image") or DEFAULT_OG_IMAGE
 
     intro_lines = page["intro"].split("\n")
     intro_html = lines_to_html(intro_lines)
+    feature_html = ""
+    if page.get("feature_image"):
+        feature_html = (
+            f'      <figure class="content-figure"><img src="{page["feature_image"]}" '
+            f'alt="{page.get("feature_alt") or plain_text(h1)}" '
+            f'loading="eager" decoding="async" width="1200" height="800"></figure>\n'
+        )
 
     body_parts: list[str] = []
     faqs: list[tuple[str, str]] = []
@@ -726,6 +801,8 @@ def render_page(page: dict, chrome: dict) -> str:
     ld_parts: list[str] = []
     if crumbs:
         ld_parts.append(breadcrumb_jsonld(slug, crumbs))
+    if page.get("is_blog_post"):
+        ld_parts.append(article_jsonld(page))
     if faqs:
         ld_parts.append(faq_jsonld(slug, faqs))
     faq_block = ("\n" + "\n".join(ld_parts) + "\n") if ld_parts else "\n"
@@ -742,7 +819,7 @@ def render_page(page: dict, chrome: dict) -> str:
 </section>
 """
 
-    estimate_href = "#estimate" if cta_heading or kind == "contact" else "/contact/#estimate"
+    estimate_href = "#estimate" if cta_heading or kind in {"contact", "free-estimate"} else "/free-estimate/"
     sidebar_html = side_call_card(estimate_href)
     body_content = chr(10).join(body_parts)
     if kind in {"privacy-policy", "terms"}:
@@ -778,16 +855,18 @@ def render_page(page: dict, chrome: dict) -> str:
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#10253a">
 
-<meta property="og:type" content="website">
+<meta property="og:type" content="{'article' if page.get('is_blog_post') else 'website'}">
 <meta property="og:locale" content="en_US">
-<meta property="og:site_name" content="{{{{BUSINESS_NAME}}}}">
+<meta property="og:site_name" content="{BUSINESS_NAME}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{OG_IMAGE_URL}">
+<meta property="og:image" content="{og_image}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{og_image}">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310253a'/%3E%3Ccircle cx='16' cy='17' r='6' fill='%23f0b429'/%3E%3C/svg%3E">
+<link rel="icon" href="/assets/logo-grove-guard.webp" type="image/webp">
+<link rel="apple-touch-icon" href="/assets/logo-grove-guard.webp">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -814,7 +893,7 @@ def render_page(page: dict, chrome: dict) -> str:
   <div class="page-col">
 {crumb_html}
     <h1 id="h1">{inline(h1)}</h1>
-{intro_html}
+{feature_html}{intro_html}
   </div>
 </section>
 
@@ -902,7 +981,7 @@ def build_all_pages(index_html: str) -> list[str]:
         page = parse_markdown(path)
         html = render_page(page, chrome)
         out_dir = ROOT / page["slug"]
-        out_dir.mkdir(exist_ok=True)
+        out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / "index.html").write_text(html, encoding="utf-8", newline="\n")
         slugs.append(page["slug"])
         print("wrote", page["slug"] + "/index.html")
@@ -914,8 +993,10 @@ def sitemap_meta(loc: str) -> tuple[str, str]:
     path = loc.replace(SITE_URL, "") or "/"
     if path == "/":
         return "weekly", "1.0"
-    if path in {"/services/", "/contact/", "/downers-grove-pest-calendar/"}:
+    if path in {"/services/", "/contact/", "/free-estimate/", "/downers-grove-pest-calendar/", "/blog/"}:
         return "weekly", "0.9"
+    if path.startswith("/blog/"):
+        return "monthly", "0.7"
     if path.startswith("/pest-control-") or path.endswith("-naperville-il/"):
         return "monthly", "0.8"
     if any(

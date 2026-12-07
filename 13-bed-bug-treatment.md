@@ -3,6 +3,9 @@
 **URL:** `/bed-bug-treatment-downers-grove-il`
 **SEO Title:** Bed Bug Treatment in Downers Grove, IL | Fast Relief
 **Meta Description:** Bed bugs in your Downers Grove home? We inspect, treat and follow up until they are gone. Call [Phone] for a free estimate and a clear plan.
+**OG Image:** `/assets/service-bedbugs.webp`
+**Feature Image:** `/assets/service-bedbugs.webp`
+**Feature Alt:** Bedroom prepared for a bed bug inspection and treatment plan
 
 ***
 
@@ -11,6 +14,17 @@
 Waking up with itchy bites, or finding tiny dark spots on your sheets, is stressful. Bed bugs are hard to beat on your own, but they can be stopped with the right plan. We find where they are hiding, treat them and check back until they are gone.
 
 **[Call [Phone]]** **[Get a Free Estimate]**
+
+***
+
+## What to Expect From Treatment
+
+1. Inspect the bed, frame, furniture edges and nearby rooms.
+2. Map the rooms that need treatment and any prep you should do first.
+3. Treat harborage areas thoroughly, not just the mattress surface.
+4. Return for follow-up visits because eggs can hatch after the first service.
+
+Families often ask about pets and kids before bedroom work. See [Is Pest Control Safe for Pets and Kids?](/blog/pet-safe-pest-control) and our [cost guide](/blog/pest-control-cost-downers-grove) for typical ranges.
 
 ***
 
@@ -134,3 +148,5 @@ Call [Phone] or request your free estimate. We will find them and treat them.
 **[Call Now]** **[Get a Free Estimate]**
 
 **Related services:** [Cockroach Control](/cockroach-control-downers-grove-il) | [Spider Control](/spider-control-downers-grove-il) | [Home Pest Protection Plan](/home-pest-protection-plan-downers-grove-il)
+
+**Related reading:** [Pet-Safe Pest Control](/blog/pet-safe-pest-control) | [Pest Control Cost Guide](/blog/pest-control-cost-downers-grove) | [Free Estimate](/free-estimate)

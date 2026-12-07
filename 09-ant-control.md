@@ -3,6 +3,9 @@
 **URL:** `/ant-control-downers-grove-il`
 **SEO Title:** Ant Control in Downers Grove, IL | Ant Exterminator
 **Meta Description:** Ants in your kitchen or bathroom? We find the nest, treat the colony and help keep ants out of your Downers Grove home. Call [Phone] for a free estimate.
+**OG Image:** `/assets/service-ants.webp`
+**Feature Image:** `/assets/service-ants.webp`
+**Feature Alt:** Ant trail across a kitchen counter in a Downers Grove home
 
 ***
 
@@ -11,6 +14,17 @@
 A line of ants across the counter is more than annoying. Wiping them up and spraying the ones you see will not solve it, because the nest is somewhere else. We find where they come from and treat the whole colony.
 
 **[Call [Phone]]** **[Get a Free Estimate]**
+
+***
+
+## What Happens on an Ant Control Visit
+
+1. Identify the ant type and the trail back toward the nest.
+2. Treat the colony source, not just the ants on the counter.
+3. Check moisture and entry points around the foundation and kitchen lines.
+4. Explain what to clean up and when to expect trails to fade.
+
+If the ants are large and nested in wood, you may need [Carpenter Ant Control](/carpenter-ant-control-downers-grove-il) instead. Not sure? Read [Carpenter Ants vs Termites](/blog/carpenter-ants-vs-termites).
 
 ***
 
@@ -122,3 +136,5 @@ Call [Phone] or request your free estimate. We will find the source and stop the
 **[Call Now]** **[Get a Free Estimate]**
 
 **Related services:** [Carpenter Ant Control](/carpenter-ant-control-downers-grove-il) | [Spider Control](/spider-control-downers-grove-il) | [Home Pest Protection Plan](/home-pest-protection-plan-downers-grove-il)
+
+**Related reading:** [Carpenter Ants vs Termites](/blog/carpenter-ants-vs-termites) | [Pest Control Cost Guide](/blog/pest-control-cost-downers-grove) | [Pest Calendar](/downers-grove-pest-calendar)

@@ -3,6 +3,9 @@
 **URL:** `/mouse-control-downers-grove-il`
 **SEO Title:** Mouse Control in Downers Grove, IL | Fast Removal
 **Meta Description:** Get rid of mice in your Downers Grove home. We find the entry points, remove the mice and help stop them from coming back. Call [Phone] for a free estimate.
+**OG Image:** `/assets/service-mouse.webp`
+**Feature Image:** `/assets/service-mouse.webp`
+**Feature Alt:** Mouse activity signs near a kitchen baseboard in a Downers Grove home
 
 ***
 
@@ -11,6 +14,17 @@
 Hearing scratching in the walls at night? Finding droppings in your kitchen? Mice can take over a home quickly. We remove them and seal the gaps they use so they stay out.
 
 **[Call [Phone]]** **[Get a Free Estimate]**
+
+***
+
+## What a Mouse Visit Looks Like
+
+1. We inspect the kitchen, basement, attic, garage and exterior gaps.
+2. We place traps where mice travel and keep pets in mind.
+3. We seal the openings that let new mice in.
+4. We follow up until activity stops and show you what to watch for.
+
+Fall and early winter are the busiest months. Read why in [Why Mice Show Up Every Fall](/blog/mice-in-fall-illinois).
 
 ***
 
@@ -135,3 +149,5 @@ Call [Phone] or request your free estimate. We will find how they are getting in
 **[Call Now]** **[Get a Free Estimate]**
 
 **Related services:** [Rodent Control](/rodent-control-downers-grove-il) | [Rat Control](/rat-control-downers-grove-il) | [Home Pest Protection Plan](/home-pest-protection-plan-downers-grove-il)
+
+**Related reading:** [Mice in Fall Guide](/blog/mice-in-fall-illinois) | [Pest Control Cost Guide](/blog/pest-control-cost-downers-grove) | [Pest Calendar](/downers-grove-pest-calendar)

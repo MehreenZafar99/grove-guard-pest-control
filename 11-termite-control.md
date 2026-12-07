@@ -3,6 +3,9 @@
 **URL:** `/termite-control-downers-grove-il`
 **SEO Title:** Termite Control in Downers Grove, IL | Treatment
 **Meta Description:** Termite treatment for Downers Grove homes. We stop active termites and protect your foundation and wood. Call [Phone] for a free inspection and quote.
+**OG Image:** `/assets/service-termite.webp`
+**Feature Image:** `/assets/service-termite.webp`
+**Feature Alt:** Termite mud tubes on a foundation wall during inspection
 
 ***
 
@@ -11,6 +14,17 @@
 Termites work around the clock, mostly out of sight, and the damage can be serious before you notice. If you have found termites or signs of them, we can treat the problem and help protect your home from new colonies.
 
 **[Call [Phone]]** **[Get a Free Estimate]**
+
+***
+
+## What a Termite Job Includes
+
+1. Inspect the foundation, basement or crawl space, garage and wood near soil.
+2. Explain whether liquid treatment, baiting or a combined plan fits the home.
+3. Treat the active areas and protect vulnerable wood-to-soil contact points.
+4. Schedule follow-up checks so the colony does not quietly rebound.
+
+Spring swarm season is the most common time people notice wings. Read [Termite Swarm Season in Illinois](/blog/termite-swarm-season-illinois) and start with a [Termite Inspection](/termite-inspection-downers-grove-il) if you are unsure.
 
 ***
 
@@ -140,3 +154,5 @@ Call [Phone] or request your free estimate. We will find where the termites are 
 **[Call Now]** **[Get a Free Estimate]**
 
 **Related services:** [Termite Inspection](/termite-inspection-downers-grove-il) | [Carpenter Ant Control](/carpenter-ant-control-downers-grove-il) | [Home Pest Protection Plan](/home-pest-protection-plan-downers-grove-il)
+
+**Related reading:** [Termite Swarm Season](/blog/termite-swarm-season-illinois) | [Carpenter Ants vs Termites](/blog/carpenter-ants-vs-termites) | [Pest Control Cost Guide](/blog/pest-control-cost-downers-grove)
