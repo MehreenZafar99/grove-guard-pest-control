@@ -123,7 +123,7 @@ Your technician follows label directions and tells you which areas to avoid and 
 Bites can look like other insect bites, so the bugs and their signs are the best proof. Look for dark spots, shed skins and live bugs on the mattress and bed frame. If you are not sure, we can inspect.
 
 **How much does bed bug treatment cost?**
-The price depends on how many rooms are affected, the size of the home, the method used and the number of visits. We give a free estimate and explain the price before we start.
+Most bed bug treatments in Downers Grove run about $500–$1,500+, depending on how many rooms are affected, the size of the home, the method used and the number of visits. We give a free estimate and explain the exact price before we start.
 
 ***
 

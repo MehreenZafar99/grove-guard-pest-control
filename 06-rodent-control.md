@@ -96,7 +96,7 @@ We provide rodent control in Downers Grove, including ZIP codes 60515 and 60516.
 Yes. Mice are small, live inside walls and use tiny gaps. Rats are larger, often live in burrows outside and are more careful around new objects. The traps, placement and sealing work all differ, which is why each gets its own plan.
 
 **How much does rodent control cost?**
-The price depends on the type of rodent, how far the problem has spread, the size of the home and how much sealing is needed. We give a free estimate and explain the price before we start.
+Most rodent control jobs in Downers Grove run about $200–$550. The final price depends on whether you have mice or rats, how far the problem has spread, the size of the home and how much sealing is needed. We give a free estimate and explain the exact price before we start.
 
 **Do I need to leave my home during service?**
 Usually not. Traps and any products are placed in areas out of reach of children and pets. Your technician will explain the plan before starting. *(Confirm with business.)*

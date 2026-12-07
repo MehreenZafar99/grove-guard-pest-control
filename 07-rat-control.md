@@ -117,7 +117,7 @@ We do not recommend it. Rats can die in walls or the attic after eating poison, 
 They can if entry points stay open or food and shelter stay available. We seal gaps and give you tips to lower the risk. Call us if you see new signs. *(Add guarantee details if the business offers one.)*
 
 **How much does rat control cost?**
-The price depends on how many rats you have, where they live, how many entry points need sealing and how many visits are needed. We give a free estimate and explain the price before we start.
+Most rat control jobs in Downers Grove run about $250–$650. The final price depends on how many rats you have, where they live, how many entry points need sealing and how many visits are needed. We give a free estimate and explain the exact price before we start.
 
 ***
 

@@ -105,7 +105,7 @@ We offer the plan in Downers Grove, including ZIP codes 60515 and 60516.
 ## Frequently Asked Questions
 
 **How much does the plan cost?**
-The price depends on the size of your home and yard, the pests you deal with and how often we visit. We give a free estimate and explain what is included before you sign up. *(Confirm billing method with business, such as monthly or per visit.)*
+Most year-round home protection plans in Downers Grove run about $40–$70 per month, or roughly $350–$700 per year, depending on the size of your home and yard and how often we visit. We give a free estimate and explain what is included before you sign up.
 
 **How often will you visit?**
 We visit four times a year, once each season. Your technician will schedule your next visit before leaving so you know when to expect us. *(Confirm with business.)*

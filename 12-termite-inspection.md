@@ -116,7 +116,7 @@ We inspect homes in Downers Grove, including ZIP codes 60515 and 60516.
 ## Frequently Asked Questions
 
 **How much does a termite inspection cost?**
-The price depends on the size of the home and the purpose of the inspection. *(Fill in whether the business offers free inspections for homeowners or charges a fee, and for real estate reports.)*
+Most homeowner termite inspections in Downers Grove run about $75–$150. Real estate or detailed written reports can cost more. In some cases the inspection fee can be credited toward treatment if you move forward. Call for current pricing for your home.
 
 **How long does a termite inspection take?**
 Most take about an hour. Larger homes or those with complex crawl spaces can take longer.

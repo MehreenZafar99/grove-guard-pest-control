@@ -98,7 +98,7 @@ If you see swarmers or shed wings at any time, call for an inspection.
 
 ## What Affects the Cost of Termite Control
 
-The price depends on the treatment type, the size and layout of your home, how far the activity has spread and whether concrete has to be drilled. We give a clear quote after an inspection, so there are no surprises.
+Most termite treatments in Downers Grove run about $800–$3,000+, depending on the treatment type, the size and layout of your home, how far the activity has spread and whether concrete has to be drilled. We give a clear written quote after an inspection, so there are no surprises.
 
 ***
 

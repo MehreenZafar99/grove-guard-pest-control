@@ -11,7 +11,7 @@
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
-<meta property="og:site_name" content="Grove Guard Pest Control">
+<meta property="og:site_name" content="{{BUSINESS_NAME}}">
 <meta property="og:title" content="Pest Control Downtown in Downers Grove, IL">
 <meta property="og:description" content="Pest control for homes, condos and businesses downtown in Downers Grove, near Main Street Station and the Tivoli Theatre. Call (630) 389-8345 for a free estimate.">
 <meta property="og:url" content="https://pestcontroldownersgroveil.com/pest-control-downtown-downers-grove-il/">
@@ -24,7 +24,42 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LLQ8CS1ZB3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-LLQ8CS1ZB3');
+</script>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://pestcontroldownersgroveil.com/pest-control-downtown-downers-grove-il/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://pestcontroldownersgroveil.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Areas we serve",
+      "item": "https://pestcontroldownersgroveil.com/#areas"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Pest Control Downtown",
+      "item": "https://pestcontroldownersgroveil.com/pest-control-downtown-downers-grove-il/"
+    }
+  ]
+}
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -74,14 +109,6 @@
   ]
 }
 </script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-LLQ8CS1ZB3"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-LLQ8CS1ZB3');
-</script>
 </head>
 
 <body>
@@ -94,6 +121,7 @@
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></symbol>
   <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-5 6-8 10-10"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 5h16v10H8l-4 4V5z"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 </svg>
 <header class="site-header">
@@ -110,7 +138,10 @@
       <a href="/about/">About</a>
       <a href="/contact/">Contact</a>
     </nav>
-    <a class="btn btn--gold header-call" href="tel:+16303898345"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call (630) 389-8345</a>
+    <div class="header-actions">
+      <a class="btn btn--gold header-call" href="tel:+16303898345"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call (630) 389-8345</a>
+      <a class="btn header-text header-call" href="sms:+16303898345"><svg class="i" aria-hidden="true"><use href="#i-text"/></svg>Text us</a>
+    </div>
   </div>
 </header>
 
@@ -118,6 +149,13 @@
 
 <section class="page-title" aria-labelledby="h1">
   <div class="page-col">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/#areas">Areas we serve</a></li>
+        <li><span aria-current="page">Pest Control Downtown</span></li>
+      </ol>
+    </nav>
     <h1 id="h1">Pest Control Downtown in Downers Grove, IL</h1>
       <p>Downtown is the walkable heart of Downers Grove, built around the Main Street Metra station, the Tivoli Theatre and a mix of shops, restaurants and older buildings. Homes here range from condos and townhomes above street level to single family houses just blocks away. We treat pests in downtown apartments, condos, houses and the businesses that line Main Street.</p>
       <div class="page-actions">
@@ -130,40 +168,20 @@
 <div class="page-body">
   <div class="wrap town-layout">
     <div class="town-main">
-      <article class="content-card">
-<h2>A Dense, Older Core</h2>
+      <h2>A Dense, Older Core</h2>
       <p>Downtown sits on some of the oldest blocks in the village, close to the original railroad grid that shaped how Downers Grove grew. Buildings here mix ground floor retail and restaurants with condos and apartments above, and many structures carry decades of age. That combination brings its own pest pattern.</p>
       <p><strong>Restaurants and food businesses</strong> draw cockroaches, mice and flies if drains, storage areas and trash are not managed carefully, and pests from one unit can move into the apartments above or next door.</p>
       <p><strong>Condos and apartments above shops</strong> can see cockroaches, bed bugs and mice travel through shared walls, floors and utility chases, so a problem in one unit rarely stays contained to that unit.</p>
       <p><strong>Older buildings</strong> have more gaps around old window frames, transoms, utility penetrations and foundation joints, which is exactly what ants, spiders and mice look for.</p>
-      </article>
-<h2>Pest control services downtown</h2>
-      <div class="svc-card-grid">
-        <article class="svc-mini">
-          <h3><a href="/cockroach-control-downers-grove-il/">Cockroach Control</a></h3>
-          <p>for restaurants, condos shared wall buildings</p>
-        </article>
-        <article class="svc-mini">
-          <h3><a href="/mouse-control-downers-grove-il/">Mouse Control</a> <span class="dot">·</span> <a href="/rodent-control-downers-grove-il/">Rodent Control</a></h3>
-          <p>for older buildings alley access points</p>
-        </article>
-        <article class="svc-mini">
-          <h3><a href="/bed-bug-treatment-downers-grove-il/">Bed Bug Treatment</a></h3>
-          <p>for apartments condos</p>
-        </article>
-        <article class="svc-mini">
-          <h3><a href="/ant-control-downers-grove-il/">Ant Control</a> <span class="dot">·</span> <a href="/spider-control-downers-grove-il/">Spider Control</a></h3>
-          <p>for ground floor units older foundations</p>
-        </article>
-        <article class="svc-mini">
-          <h3><a href="/silverfish-control-downers-grove-il/">Silverfish Control</a></h3>
-          <p>for basements storage areas in older buildings</p>
-        </article>
-        <article class="svc-mini">
-          <h3><a href="/home-pest-protection-plan-downers-grove-il/">Home Pest Protection Plan</a></h3>
-          <p>for year round coverage</p>
-        </article>
-      </div>
+      <h2>Pest control services downtown</h2>
+      <ul>
+        <li><a href="/cockroach-control-downers-grove-il/">Cockroach Control</a> for restaurants, condos and shared wall buildings</li>
+        <li><a href="/mouse-control-downers-grove-il/">Mouse Control</a> and <a href="/rodent-control-downers-grove-il/">Rodent Control</a> for older buildings and alley access points</li>
+        <li><a href="/bed-bug-treatment-downers-grove-il/">Bed Bug Treatment</a> for apartments and condos</li>
+        <li><a href="/ant-control-downers-grove-il/">Ant Control</a> and <a href="/spider-control-downers-grove-il/">Spider Control</a> for ground floor units and older foundations</li>
+        <li><a href="/silverfish-control-downers-grove-il/">Silverfish Control</a> for basements and storage areas in older buildings</li>
+        <li>A <a href="/home-pest-protection-plan-downers-grove-il/">Home Pest Protection Plan</a> for year round coverage</li>
+      </ul>
       <h2>ZIP Code</h2>
       <p>60515</p>
       <h2 id="h-faq">Frequently Asked Questions</h2>
@@ -193,8 +211,9 @@
     <aside class="town-side">
       <div class="side-card side-card--call">
         <h2>Need pest control?</h2>
-        <p>Call or request a free estimate. We will inspect the problem and explain the price before any work starts.</p>
+        <p>Call, text, or request a free estimate. We will inspect the problem and explain the price before any work starts.</p>
         <a class="btn btn--gold" href="tel:+16303898345"><svg class="i" aria-hidden="true"><use href="#i-phone"></use></svg>Call (630) 389-8345</a>
+        <a class="btn btn--outline" href="sms:+16303898345"><svg class="i" aria-hidden="true"><use href="#i-text"></use></svg>Text us</a>
         <a class="btn btn--outline" href="#estimate">Get a free estimate</a>
       </div>
     </aside>
@@ -267,7 +286,7 @@
       </div>
       <label class="consent"><input type="checkbox" name="consent" required><span>I agree to be contacted about my request by call, text or email.</span></label>
       <button class="btn btn--gold btn--lg" type="submit" formnovalidate>Call (630) 389-8345</button>
-      <p class="form-note">Prefer to talk? Call <a href="tel:+16303898345">(630) 389-8345</a></p>
+      <p class="form-note">Prefer to talk? Call <a href="tel:+16303898345">(630) 389-8345</a> or <a href="sms:+16303898345">text us</a>.</p>
     </form>
   </div>
 </section>
@@ -281,6 +300,7 @@
         <h3>Grove Guard Pest Control</h3>
         <p>Pest control for homes and businesses in Downers Grove, IL.</p>
         <p>Phone: <a href="tel:+16303898345">(630) 389-8345</a></p>
+        <p>Text: <a href="sms:+16303898345">(630) 389-8345</a></p>
         <p>940 Curtiss Street<br>Downers Grove, IL 60515</p>
       </div>
       <div>
@@ -328,6 +348,7 @@
 
 <div class="callbar">
   <a class="btn btn--gold" href="tel:+16303898345"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call now</a>
+  <a class="btn btn--outline" href="sms:+16303898345"><svg class="i" aria-hidden="true"><use href="#i-text"/></svg>Text us</a>
   <a class="btn btn--outline" href="#estimate">Free estimate</a>
 </div>
 

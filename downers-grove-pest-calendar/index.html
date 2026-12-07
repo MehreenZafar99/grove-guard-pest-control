@@ -11,7 +11,7 @@
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
-<meta property="og:site_name" content="Grove Guard Pest Control">
+<meta property="og:site_name" content="{{BUSINESS_NAME}}">
 <meta property="og:title" content="Downers Grove Pest Calendar | Pests by Month">
 <meta property="og:description" content="See which pests to expect in Downers Grove, IL each month, from termite swarms in spring to mice in fall. Plan ahead or call (630) 389-8345 for help.">
 <meta property="og:url" content="https://pestcontroldownersgroveil.com/downers-grove-pest-calendar/">
@@ -24,7 +24,36 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LLQ8CS1ZB3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-LLQ8CS1ZB3');
+</script>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://pestcontroldownersgroveil.com/downers-grove-pest-calendar/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://pestcontroldownersgroveil.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Downers Grove Pest Calendar: What to Expect Each Month",
+      "item": "https://pestcontroldownersgroveil.com/downers-grove-pest-calendar/"
+    }
+  ]
+}
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -90,14 +119,6 @@
   ]
 }
 </script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-LLQ8CS1ZB3"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-LLQ8CS1ZB3');
-</script>
 </head>
 
 <body>
@@ -110,6 +131,7 @@
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></symbol>
   <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-5 6-8 10-10"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 5h16v10H8l-4 4V5z"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 </svg>
 <header class="site-header">
@@ -126,7 +148,10 @@
       <a href="/about/">About</a>
       <a href="/contact/">Contact</a>
     </nav>
-    <a class="btn btn--gold header-call" href="tel:+16303898345"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call (630) 389-8345</a>
+    <div class="header-actions">
+      <a class="btn btn--gold header-call" href="tel:+16303898345"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call (630) 389-8345</a>
+      <a class="btn header-text header-call" href="sms:+16303898345"><svg class="i" aria-hidden="true"><use href="#i-text"/></svg>Text us</a>
+    </div>
   </div>
 </header>
 
@@ -134,6 +159,12 @@
 
 <section class="page-title" aria-labelledby="h1">
   <div class="page-col">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><span aria-current="page">Downers Grove Pest Calendar: What to Expect Each Month</span></li>
+      </ol>
+    </nav>
     <h1 id="h1">Downers Grove Pest Calendar: What to Expect Each Month</h1>
       <p>Pests in Downers Grove follow the seasons. Termites swarm in spring, wasps peak in summer and mice move in when the weather turns cold. Use this calendar to see what is coming, what to check and when to call for help.</p>
       <div class="page-actions">
@@ -146,73 +177,50 @@
 <div class="page-body">
   <div class="wrap town-layout">
     <div class="town-main">
-      <article class="content-card">
       <h2>January and February</h2>
       <p><strong>What to expect:</strong> Mice and rats are living inside and are most active in the coldest weeks. Cockroaches, silverfish and bed bugs stay active indoors. On warm, sunny days, boxelder bugs, stink bugs and lady beetles that spent winter in your walls come out into your rooms.</p>
-      <p><strong>What to do:</strong> Listen for scratching in walls and the attic, and check the basement and garage for droppings. Run a dehumidifier in damp basements to slow silverfish. Frequent freeze/thaw cycles can widen small exterior gaps, so note any openings to seal when conditions allow.</p>
+      <p><strong>What to do:</strong> Listen for scratching in walls and the attic, and check the basement and garage for droppings. Run a dehumidifier in damp basements to slow silverfish.</p>
       <p class="related"><strong>Related pages:</strong> <a href="/mouse-control-downers-grove-il/">Mouse Control</a> | <a href="/rat-control-downers-grove-il/">Rat Control</a> | <a href="/silverfish-control-downers-grove-il/">Silverfish Control</a></p>
-      </article>
-      <article class="content-card">
       <h2>March</h2>
       <p><strong>What to expect:</strong> Rodents are still active. Insects that spent winter in your walls start to leave. Adult ticks can appear on mild days when the ground is not frozen.</p>
       <p><strong>What to do:</strong> This is a good time to book a termite inspection before swarm season begins. Clean out gutters and check the foundation for cracks.</p>
       <p class="related"><strong>Related pages:</strong> <a href="/termite-inspection-downers-grove-il/">Termite Inspection</a> | <a href="/rodent-control-downers-grove-il/">Rodent Control</a></p>
-      </article>
-      <article class="content-card">
       <h2>April</h2>
-      <p><strong>What to expect:</strong> Termites can swarm after warm rain. Ants and carpenter ants wake up as the ground warms. Spiders become more visible, carpenter bees start drilling into wood and earwigs begin to appear. The typical last frost comes in late April, but pest activity can start earlier during warm spells.</p>
+      <p><strong>What to expect:</strong> Termites can swarm after warm rain. Ants and carpenter ants wake up as the ground warms. Spiders become more visible, carpenter bees start drilling into wood and earwigs begin to appear.</p>
       <p><strong>What to do:</strong> Look for mud tubes on the foundation, shed wings near windows and sawdust piles. Check decks, eaves and trim for round holes.</p>
       <p class="related"><strong>Related pages:</strong> <a href="/termite-control-downers-grove-il/">Termite Control</a> | <a href="/ant-control-downers-grove-il/">Ant Control</a> | <a href="/carpenter-ant-control-downers-grove-il/">Carpenter Ant Control</a> | <a href="/carpenter-bee-control-downers-grove-il/">Carpenter Bee Control</a></p>
-      </article>
-      <article class="content-card">
       <h2>May</h2>
       <p><strong>What to expect:</strong> Termite swarms can continue. Ants are active in kitchens and yards. Queen paper wasps start small nests under eaves and on porches. Mosquitoes begin to build and tick nymphs start to appear.</p>
       <p><strong>What to do:</strong> Check eaves, porch ceilings and sheds every week or two for small nests. Dump standing water. This is the ideal month to start yard treatments for mosquitoes and ticks.</p>
       <p class="related"><strong>Related pages:</strong> <a href="/wasp-hornet-nest-removal-downers-grove-il/">Wasp and Hornet Nest Removal</a> | <a href="/mosquito-control-downers-grove-il/">Mosquito Control</a> | <a href="/tick-control-downers-grove-il/">Tick Control</a></p>
-      </article>
-      <article class="content-card">
       <h2>June</h2>
-      <p><strong>What to expect:</strong> Mosquitoes and ticks are active outdoors. Wasp nests are growing. Fleas increase, ants are busy and earwigs move in around damp areas. May through July is usually the wettest period, which keeps standing water and damp shelter available.</p>
+      <p><strong>What to expect:</strong> Mosquitoes and ticks are active outdoors. Wasp nests are growing. Fleas increase, ants are busy and earwigs move in around damp areas.</p>
       <p><strong>What to do:</strong> Check pets for fleas and ticks. Empty water from planters, buckets and birdbaths weekly. Keep outdoor food and drinks covered.</p>
       <p class="related"><strong>Related pages:</strong> <a href="/flea-control-downers-grove-il/">Flea Control</a> | <a href="/earwig-control-downers-grove-il/">Earwig Control</a> | <a href="/mosquito-control-downers-grove-il/">Mosquito Control</a></p>
-      </article>
-      <article class="content-card">
       <h2>July</h2>
-      <p><strong>What to expect:</strong> Wasps, hornets and mosquitoes are at high levels. Ticks, fleas, spiders and ants are all active. Bald faced hornet nests in shrubs and trees are growing. Regional summer humidity often averages about 65–75%, helping shaded resting areas stay damp.</p>
+      <p><strong>What to expect:</strong> Wasps, hornets and mosquitoes are at high levels. Ticks, fleas, spiders and ants are all active. Bald faced hornet nests in shrubs and trees are growing.</p>
       <p><strong>What to do:</strong> Watch for nests in bushes, sheds and under decks. Keep trash cans closed and trim plants that touch the house.</p>
       <p class="related"><strong>Related pages:</strong> <a href="/wasp-hornet-nest-removal-downers-grove-il/">Wasp and Hornet Nest Removal</a> | <a href="/spider-control-downers-grove-il/">Spider Control</a></p>
-      </article>
-      <article class="content-card">
       <h2>August</h2>
       <p><strong>What to expect:</strong> Yellow jacket and wasp colonies reach their largest size. Mosquitoes remain heavy. Spiders are easier to see as they mature.</p>
       <p><strong>What to do:</strong> This is the best month to plan for the fall bug invasion. An exterior treatment now, before boxelder bugs, stink bugs and lady beetles gather, works better than one after they are inside. Also look for yellow jacket entrances in the ground and along walls.</p>
       <p class="related"><strong>Related pages:</strong> <a href="/yellow-jacket-control-downers-grove-il/">Yellow Jacket Control</a> | <a href="/boxelder-bug-control-downers-grove-il/">Boxelder Bug Control</a> | <a href="/stink-bug-control-downers-grove-il/">Stink Bug Control</a></p>
-      </article>
-      <article class="content-card">
       <h2>September</h2>
       <p><strong>What to expect:</strong> Yellow jackets are at their most aggressive. Boxelder bugs, stink bugs and lady beetles begin to gather on sunny walls. Mice start looking for shelter. Wolf spiders move toward homes. Mosquitoes continue until frost.</p>
       <p><strong>What to do:</strong> Seal gaps around windows, doors, siding, vents and utility lines. Keep trash and sweet drinks covered outdoors. Begin checking for signs of rodents.</p>
       <p class="related"><strong>Related pages:</strong> <a href="/lady-beetle-control-downers-grove-il/">Asian Lady Beetle Control</a> | <a href="/yellow-jacket-control-downers-grove-il/">Yellow Jacket Control</a> | <a href="/rodent-control-downers-grove-il/">Rodent Control</a></p>
-      </article>
-      <article class="content-card">
       <h2>October</h2>
-      <p><strong>What to expect:</strong> Mice and rats move inside as temperatures fall. Boxelder bugs, stink bugs and lady beetles cover sunny walls on warm afternoons. Adult blacklegged ticks are active. The first frost usually arrives in mid-to-late October, though mild days can keep some pests active.</p>
+      <p><strong>What to expect:</strong> Mice and rats move inside as temperatures fall. Boxelder bugs, stink bugs and lady beetles cover sunny walls on warm afternoons. Adult blacklegged ticks are active.</p>
       <p><strong>What to do:</strong> Seal entry points, replace worn door sweeps and check the garage and basement. Vacuum bugs that get inside instead of crushing them. Do a tick check after time outdoors.</p>
       <p class="related"><strong>Related pages:</strong> <a href="/mouse-control-downers-grove-il/">Mouse Control</a> | <a href="/rat-control-downers-grove-il/">Rat Control</a> | <a href="/tick-control-downers-grove-il/">Tick Control</a></p>
-      </article>
-      <article class="content-card">
       <h2>November</h2>
       <p><strong>What to expect:</strong> Rodent activity rises. Cockroaches and silverfish are active indoors. Adult ticks can still be found on mild days.</p>
       <p><strong>What to do:</strong> Store firewood away from the house, check for droppings in cupboards, the garage and the basement, and keep food in sealed containers.</p>
       <p class="related"><strong>Related pages:</strong> <a href="/rodent-control-downers-grove-il/">Rodent Control</a> | <a href="/cockroach-control-downers-grove-il/">Cockroach Control</a></p>
-      </article>
-      <article class="content-card">
       <h2>December</h2>
       <p><strong>What to expect:</strong> Rodents and overwintering insects stay hidden inside your walls and attic. Holiday travel and guests can bring bed bugs into the home.</p>
       <p><strong>What to do:</strong> Check luggage and clothes after trips. Listen for noises in walls and the attic. Keep food sealed and take out the trash regularly.</p>
       <p class="related"><strong>Related pages:</strong> <a href="/bed-bug-treatment-downers-grove-il/">Bed Bug Treatment</a> | <a href="/mouse-control-downers-grove-il/">Mouse Control</a></p>
-      </article>
-      <article class="content-card">
       <h2>The Best Time to Treat Each Pest</h2>
       <ul>
         <li><strong>Termite inspection:</strong> Late winter or early spring, before swarm season</li>
@@ -222,7 +230,6 @@
         <li><strong>Wasp nests:</strong> As soon as you see one. Small spring nests are the easiest to remove</li>
         <li><strong>All year protection:</strong> A <a href="/home-pest-protection-plan-downers-grove-il/">Home Pest Protection Plan</a> covers every season</li>
       </ul>
-      </article>
       <h2 id="h-faq">Frequently Asked Questions</h2>
       <div class="faq">
         <details>
@@ -254,12 +261,13 @@
           <div class="ans"><p>Many pests follow the same seasonal cycle, and the conditions that attract them, like gaps, moisture and food sources, are often still there. Regular checks and exterior treatments help break the cycle.</p></div>
         </details>
       </div>
-      </div>
+    </div>
     <aside class="town-side">
       <div class="side-card side-card--call">
         <h2>Need pest control?</h2>
-        <p>Call or request a free estimate. We will inspect the problem and explain the price before any work starts.</p>
+        <p>Call, text, or request a free estimate. We will inspect the problem and explain the price before any work starts.</p>
         <a class="btn btn--gold" href="tel:+16303898345"><svg class="i" aria-hidden="true"><use href="#i-phone"></use></svg>Call (630) 389-8345</a>
+        <a class="btn btn--outline" href="sms:+16303898345"><svg class="i" aria-hidden="true"><use href="#i-text"></use></svg>Text us</a>
         <a class="btn btn--outline" href="#estimate">Get a free estimate</a>
       </div>
     </aside>
@@ -332,7 +340,7 @@
       </div>
       <label class="consent"><input type="checkbox" name="consent" required><span>I agree to be contacted about my request by call, text or email.</span></label>
       <button class="btn btn--gold btn--lg" type="submit" formnovalidate>Call (630) 389-8345</button>
-      <p class="form-note">Prefer to talk? Call <a href="tel:+16303898345">(630) 389-8345</a></p>
+      <p class="form-note">Prefer to talk? Call <a href="tel:+16303898345">(630) 389-8345</a> or <a href="sms:+16303898345">text us</a>.</p>
     </form>
   </div>
 </section>
@@ -346,6 +354,7 @@
         <h3>Grove Guard Pest Control</h3>
         <p>Pest control for homes and businesses in Downers Grove, IL.</p>
         <p>Phone: <a href="tel:+16303898345">(630) 389-8345</a></p>
+        <p>Text: <a href="sms:+16303898345">(630) 389-8345</a></p>
         <p>940 Curtiss Street<br>Downers Grove, IL 60515</p>
       </div>
       <div>
@@ -393,6 +402,7 @@
 
 <div class="callbar">
   <a class="btn btn--gold" href="tel:+16303898345"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call now</a>
+  <a class="btn btn--outline" href="sms:+16303898345"><svg class="i" aria-hidden="true"><use href="#i-text"/></svg>Text us</a>
   <a class="btn btn--outline" href="#estimate">Free estimate</a>
 </div>
 

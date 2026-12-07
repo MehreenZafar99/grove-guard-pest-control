@@ -124,7 +124,7 @@ We do not recommend using poison inside the home. Mice can die inside walls, whi
 They can if the gaps stay open. That is why we seal entry points and give you tips to reduce food and shelter. If activity returns during your service period, call us. *(Add guarantee details if the business offers one.)*
 
 **How much does mouse control cost?**
-The price depends on how many mice you have, the size of your home, how many entry points need sealing and how many visits are needed. We give a free estimate and explain the price before we start.
+Most mouse control jobs in Downers Grove run about $175–$450. The final price depends on how much activity we find, the size of your home, how many entry points need sealing and how many visits are needed. We give a free estimate and explain the exact price before we start.
 
 ***
 

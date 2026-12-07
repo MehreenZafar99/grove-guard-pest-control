@@ -11,7 +11,7 @@
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
-<meta property="og:site_name" content="Grove Guard Pest Control">
+<meta property="og:site_name" content="{{BUSINESS_NAME}}">
 <meta property="og:title" content="Boxelder Bug Control in Downers Grove, IL">
 <meta property="og:description" content="Boxelder bugs swarming your Downers Grove home in fall? We treat the outside of your home and help keep them out. Call (630) 389-8345 for a free estimate.">
 <meta property="og:url" content="https://pestcontroldownersgroveil.com/boxelder-bug-control-downers-grove-il/">
@@ -24,7 +24,42 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LLQ8CS1ZB3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-LLQ8CS1ZB3');
+</script>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://pestcontroldownersgroveil.com/boxelder-bug-control-downers-grove-il/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://pestcontroldownersgroveil.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Services",
+      "item": "https://pestcontroldownersgroveil.com/services/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Boxelder Bug Control",
+      "item": "https://pestcontroldownersgroveil.com/boxelder-bug-control-downers-grove-il/"
+    }
+  ]
+}
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -90,14 +125,6 @@
   ]
 }
 </script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-LLQ8CS1ZB3"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-LLQ8CS1ZB3');
-</script>
 </head>
 
 <body>
@@ -110,6 +137,7 @@
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></symbol>
   <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-5 6-8 10-10"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 5h16v10H8l-4 4V5z"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 </svg>
 <header class="site-header">
@@ -126,7 +154,10 @@
       <a href="/about/">About</a>
       <a href="/contact/">Contact</a>
     </nav>
-    <a class="btn btn--gold header-call" href="tel:+16303898345"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call (630) 389-8345</a>
+    <div class="header-actions">
+      <a class="btn btn--gold header-call" href="tel:+16303898345"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call (630) 389-8345</a>
+      <a class="btn header-text header-call" href="sms:+16303898345"><svg class="i" aria-hidden="true"><use href="#i-text"/></svg>Text us</a>
+    </div>
   </div>
 </header>
 
@@ -134,6 +165,13 @@
 
 <section class="page-title" aria-labelledby="h1">
   <div class="page-col">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/services/">Services</a></li>
+        <li><span aria-current="page">Boxelder Bug Control</span></li>
+      </ol>
+    </nav>
     <h1 id="h1">Boxelder Bug Control in Downers Grove, IL</h1>
       <p>Every fall, hundreds of black and red bugs can gather on the sunny side of a house. They crawl into windows, doors and attics to spend winter, and then wake up in the middle of your living room. We treat the outside of your home before they gather and help keep them out.</p>
       <div class="page-actions">
@@ -146,7 +184,6 @@
 <div class="page-body">
   <div class="wrap town-layout">
     <div class="town-main">
-      <article class="content-card">
       <h2>What Boxelder Bugs Look Like</h2>
       <ul>
         <li><strong>Adults:</strong> About half an inch long, dark gray to black, with red or orange lines along the edges of the wings and on the back</li>
@@ -154,20 +191,14 @@
         <li><strong>Where they gather:</strong> In large groups on sunny walls, fences, tree trunks, windows and door frames, especially on the south and west sides of a house</li>
       </ul>
       <p>Boxelder bugs are often mistaken for other insects. If you see clusters of red and black bugs in fall, they are most likely boxelder bugs.</p>
-      </article>
-      <article class="content-card">
       <h2>Why You See Them on Your House</h2>
       <p>Boxelder bugs feed on the seeds of boxelder trees, and also on maple and ash trees. Downers Grove has many maples and other mature trees around homes, and that gives boxelder bugs plenty of food close to where you live.</p>
       <p>In late summer and fall, as the weather cools, the bugs leave the trees to find a warm place to overwinter. They gather on sun warmed walls, then squeeze into gaps in siding, around windows and doors, under fascia and into attics and wall spaces.</p>
-      </article>
-      <article class="content-card">
       <h2>What Boxelder Bugs Do to Your Home</h2>
       <p><strong>They do not bite people or harm your house.</strong> They do not eat wood, breed indoors or carry disease.</p>
       <p><strong>They are a nuisance.</strong> Large numbers indoors, especially on warm winter days when they wake up, are hard to live with.</p>
       <p><strong>They leave stains.</strong> Their droppings can leave small reddish brown spots on curtains, walls and fabrics.</p>
       <p><strong>They smell when crushed.</strong> Squashing them can leave a stain and an unpleasant odor, so it is best to vacuum them up.</p>
-      </article>
-      <article class="content-card">
       <h2>When Boxelder Bugs Show Up</h2>
       <ul>
         <li><strong>Late summer and early fall:</strong> Groups gather on outside walls, and the bugs start looking for ways in</li>
@@ -175,16 +206,12 @@
         <li><strong>Spring:</strong> They leave your house to return to trees, and you may see them heading out through windows</li>
       </ul>
       <p>The best time to treat is late summer to early fall, before they gather. Once they are inside walls, it is much harder to remove them.</p>
-      </article>
-      <article class="content-card">
       <h2>How We Control Boxelder Bugs</h2>
       <p><strong>1. Inspection.</strong> We look at the sunny sides of your home, gaps in siding, windows, doors, vents and rooflines, and check for nearby trees the bugs feed on.</p>
       <p><strong>2. Exterior treatment.</strong> We treat the outside of the home where the bugs gather and where they try to enter, to reduce the number that make it in.</p>
       <p><strong>3. Seal entry points.</strong> We point out gaps that need sealing, such as around windows, doors, utility lines, siding, fascia and vents.</p>
       <p><strong>4. Advice for indoors.</strong> We explain how to handle the bugs that get inside.</p>
       <p>Because boxelder bugs are a seasonal problem, timing matters. Treatment before they gather works better than treatment after they are inside.</p>
-      </article>
-      <article class="content-card">
       <h2>What to Do if Boxelder Bugs Are Already Inside</h2>
       <ul>
         <li><strong>Vacuum them up.</strong> This is the cleanest way to remove them without stains or smell. Empty the vacuum outside afterward</li>
@@ -192,8 +219,6 @@
         <li><strong>Do not use sprays or bug bombs indoors.</strong> They do not reach bugs hiding in walls, and dead bugs left in wall voids can attract other pests</li>
         <li><strong>Seal gaps</strong> around windows, doors, pipes and vents when the bugs are not active</li>
       </ul>
-      </article>
-      <article class="content-card">
       <h2>Ways to Lower Boxelder Bug Problems</h2>
       <ul>
         <li>Caulk gaps around windows, doors, siding, fascia and utility entries</li>
@@ -203,11 +228,8 @@
         <li>Rake up leaf litter and seed pods close to the house</li>
         <li>If you have a female boxelder tree near the house, ask an arborist about your options, since female trees produce the seeds the bugs feed on</li>
       </ul>
-      </article>
-      <article class="content-card">
       <h2>Boxelder Bug Control Across Downers Grove</h2>
       <p>We treat boxelder bugs in homes and businesses throughout Downers Grove, including ZIP codes 60515 and 60516. If you are just outside the village, call us and we will let you know.</p>
-      </article>
       <h2 id="h-faq">Frequently Asked Questions</h2>
       <div class="faq">
         <details>
@@ -240,12 +262,13 @@
         </details>
       </div>
       <p class="related"><strong>Related services:</strong> <a href="/stink-bug-control-downers-grove-il/">Stink Bug Control</a> | <a href="/lady-beetle-control-downers-grove-il/">Asian Lady Beetle Control</a> | <a href="/home-pest-protection-plan-downers-grove-il/">Home Pest Protection Plan</a></p>
-      </div>
+    </div>
     <aside class="town-side">
       <div class="side-card side-card--call">
         <h2>Need pest control?</h2>
-        <p>Call or request a free estimate. We will inspect the problem and explain the price before any work starts.</p>
+        <p>Call, text, or request a free estimate. We will inspect the problem and explain the price before any work starts.</p>
         <a class="btn btn--gold" href="tel:+16303898345"><svg class="i" aria-hidden="true"><use href="#i-phone"></use></svg>Call (630) 389-8345</a>
+        <a class="btn btn--outline" href="sms:+16303898345"><svg class="i" aria-hidden="true"><use href="#i-text"></use></svg>Text us</a>
         <a class="btn btn--outline" href="#estimate">Get a free estimate</a>
       </div>
     </aside>
@@ -318,7 +341,7 @@
       </div>
       <label class="consent"><input type="checkbox" name="consent" required><span>I agree to be contacted about my request by call, text or email.</span></label>
       <button class="btn btn--gold btn--lg" type="submit" formnovalidate>Call (630) 389-8345</button>
-      <p class="form-note">Prefer to talk? Call <a href="tel:+16303898345">(630) 389-8345</a></p>
+      <p class="form-note">Prefer to talk? Call <a href="tel:+16303898345">(630) 389-8345</a> or <a href="sms:+16303898345">text us</a>.</p>
     </form>
   </div>
 </section>
@@ -332,6 +355,7 @@
         <h3>Grove Guard Pest Control</h3>
         <p>Pest control for homes and businesses in Downers Grove, IL.</p>
         <p>Phone: <a href="tel:+16303898345">(630) 389-8345</a></p>
+        <p>Text: <a href="sms:+16303898345">(630) 389-8345</a></p>
         <p>940 Curtiss Street<br>Downers Grove, IL 60515</p>
       </div>
       <div>
@@ -379,6 +403,7 @@
 
 <div class="callbar">
   <a class="btn btn--gold" href="tel:+16303898345"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call now</a>
+  <a class="btn btn--outline" href="sms:+16303898345"><svg class="i" aria-hidden="true"><use href="#i-text"/></svg>Text us</a>
   <a class="btn btn--outline" href="#estimate">Free estimate</a>
 </div>
 

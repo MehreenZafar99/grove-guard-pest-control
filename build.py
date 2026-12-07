@@ -4,11 +4,34 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SITE_URL = "https://pestcontroldownersgroveil.com"
 OG_IMAGE_URL = f"{SITE_URL}/assets/hero-pest-control.webp"
+SMS_HREF = "sms:+16303898345"
+PHONE_HREF = "tel:+16303898345"
+
+# Live pages that are not built from numbered markdown files.
+EXTRA_SITEMAP_SLUGS = [
+    "pest-control-naperville-il",
+    "termite-control-naperville-il",
+    "bed-bug-control-naperville-il",
+    "mosquito-tick-control-naperville-il",
+]
+
+REDIRECTED_SLUGS = {
+    "pest-control-woodridge-il",
+    "pest-control-lisle-il",
+    "pest-control-westmont-il",
+    "pest-control-darien-il",
+    "pest-control-clarendon-hills-il",
+    "pest-control-hinsdale-il",
+    "pest-control-oak-brook-il",
+    "pest-control-willowbrook-il",
+    "pest-control-glen-ellyn-il",
+}
 
 INNER_CSS = """
 /* inner page layout */
@@ -31,6 +54,21 @@ INNER_CSS = """
 .cta .page-col > p a{color:inherit;font-weight:700}
 .page-body .form-card{margin-top:10px}
 .page-col .faq{margin-top:8px}
+.breadcrumbs{margin:0 0 18px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px;font-size:.92rem;color:var(--slate)}
+.breadcrumbs li{display:inline-flex;align-items:center;gap:8px}
+.breadcrumbs li:not(:last-child)::after{content:"/";color:var(--line);font-weight:700}
+.breadcrumbs a{color:var(--slate);text-decoration:none;font-weight:700}
+.breadcrumbs a:hover{color:var(--ink);text-decoration:underline}
+.breadcrumbs [aria-current="page"]{color:var(--ink);font-weight:700}
+.header-actions{display:none;align-items:center;gap:10px}
+.header-text{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.side-card .btn + .btn{margin-top:10px}
+@media (min-width:900px){
+  .header-actions{display:inline-flex}
+}
+@media (max-width:899px){
+  .callbar{grid-template-columns:1fr 1fr 1fr}
+}
 """
 
 NOTE_RE = re.compile(r"[ \t]*\*\([^)]*\)\*")
@@ -204,7 +242,7 @@ def estimate_form(source_page: str = "/", options: list[str] | None = None) -> s
       </div>
       <label class="consent"><input type="checkbox" name="consent" required><span>I agree to be contacted about my request by call, text or email.</span></label>
       <button class="btn btn--gold btn--lg" type="submit" formnovalidate>Call (630) 389-8345</button>
-      <p class="form-note">Prefer to talk? Call <a href="tel:+16303898345">(630) 389-8345</a></p>
+      <p class="form-note">Prefer to talk? Call <a href="{PHONE_HREF}">(630) 389-8345</a> or <a href="{SMS_HREF}">text us</a>.</p>
     </form>"""
 
 
@@ -261,6 +299,7 @@ def contact_form() -> str:
       </div>
       <label class="consent"><input type="checkbox" name="consent" required><span>I agree to be contacted about my request by call, text or email.</span></label>
       <button class="btn btn--gold btn--lg" type="submit" formnovalidate>Call (630) 389-8345</button>
+      <p class="form-note">Prefer to talk? Call <a href="{PHONE_HREF}">(630) 389-8345</a> or <a href="{SMS_HREF}">text us</a>.</p>
     </form>"""
 
 
@@ -510,14 +549,107 @@ def parse_markdown(path: Path) -> dict:
 
 
 NO_CTA = {"contact", "privacy-policy", "terms"}
+NO_BREADCRUMB = {"privacy-policy", "terms"}
+
+
+def is_area_page(slug: str) -> bool:
+    return slug.startswith("pest-control-")
+
+
+def is_naperville_service(slug: str) -> bool:
+    return slug.endswith("-naperville-il") and not slug.startswith("pest-control-")
+
+
+def is_service_page(slug: str) -> bool:
+    if is_area_page(slug):
+        return False
+    if is_naperville_service(slug):
+        return True
+    markers = (
+        "-control-",
+        "-treatment-",
+        "-inspection-",
+        "protection-plan",
+        "nest-removal",
+    )
+    return any(m in slug for m in markers)
+
+
+def breadcrumb_label(h1: str) -> str:
+    label = plain_text(h1)
+    for suffix in (
+        " in Downers Grove, IL",
+        " in Downers Grove",
+        ", IL",
+        ": Local Pest Control in Downers Grove, IL",
+    ):
+        if label.endswith(suffix):
+            label = label[: -len(suffix)]
+    return label.strip() or h1
+
+
+def breadcrumb_items(slug: str, h1: str) -> list[tuple[str, str | None]]:
+    label = breadcrumb_label(h1)
+    items: list[tuple[str, str | None]] = [("Home", "/")]
+    if is_naperville_service(slug):
+        items.append(("Naperville", "/pest-control-naperville-il/"))
+        items.append((label, None))
+        return items
+    if is_area_page(slug):
+        items.append(("Areas we serve", "/#areas"))
+        items.append((label, None))
+        return items
+    if is_service_page(slug) or slug == "services":
+        if slug != "services":
+            items.append(("Services", "/services/"))
+        items.append((label, None))
+        return items
+    items.append((label, None))
+    return items
+
+
+def breadcrumbs_html(items: list[tuple[str, str | None]]) -> str:
+    parts = ['    <nav class="breadcrumbs" aria-label="Breadcrumb">', "      <ol>"]
+    for name, href in items:
+        if href:
+            parts.append(f'        <li><a href="{slash_path(href)}">{name}</a></li>')
+        else:
+            parts.append(f'        <li><span aria-current="page">{name}</span></li>')
+    parts.append("      </ol>")
+    parts.append("    </nav>")
+    return "\n".join(parts)
+
+
+def breadcrumb_jsonld(slug: str, items: list[tuple[str, str | None]]) -> str:
+    elements = []
+    for i, (name, href) in enumerate(items, start=1):
+        item: dict = {
+            "@type": "ListItem",
+            "position": i,
+            "name": name,
+        }
+        if href:
+            item["item"] = f"{SITE_URL}{slash_path(href)}"
+        else:
+            item["item"] = f"{SITE_URL}/{slug}/"
+        elements.append(item)
+    data = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "@id": f"{SITE_URL}/{slug}/#breadcrumb",
+        "itemListElement": elements,
+    }
+    dumped = json.dumps(data, indent=2, ensure_ascii=False)
+    return f'<script type="application/ld+json">\n{dumped}\n</script>'
 
 
 def side_call_card(estimate_href: str) -> str:
     return f"""    <aside class="town-side">
       <div class="side-card side-card--call">
         <h2>Need pest control?</h2>
-        <p>Call or request a free estimate. We will inspect the problem and explain the price before any work starts.</p>
-        <a class="btn btn--gold" href="tel:+16303898345"><svg class="i" aria-hidden="true"><use href="#i-phone"></use></svg>Call (630) 389-8345</a>
+        <p>Call, text, or request a free estimate. We will inspect the problem and explain the price before any work starts.</p>
+        <a class="btn btn--gold" href="{PHONE_HREF}"><svg class="i" aria-hidden="true"><use href="#i-phone"></use></svg>Call (630) 389-8345</a>
+        <a class="btn btn--outline" href="{SMS_HREF}"><svg class="i" aria-hidden="true"><use href="#i-text"></use></svg>Text us</a>
         <a class="btn btn--outline" href="{estimate_href}">Get a free estimate</a>
       </div>
     </aside>"""
@@ -589,7 +721,14 @@ def render_page(page: dict, chrome: dict) -> str:
         body_parts.append(related)
 
     canonical = f"{SITE_URL}/{slug}/"
-    faq_block = "\n" + faq_jsonld(slug, faqs) + "\n" if faqs else "\n"
+    crumbs = [] if slug in NO_BREADCRUMB else breadcrumb_items(slug, h1)
+    crumb_html = breadcrumbs_html(crumbs) if crumbs else ""
+    ld_parts: list[str] = []
+    if crumbs:
+        ld_parts.append(breadcrumb_jsonld(slug, crumbs))
+    if faqs:
+        ld_parts.append(faq_jsonld(slug, faqs))
+    faq_block = ("\n" + "\n".join(ld_parts) + "\n") if ld_parts else "\n"
 
     cta_html = ""
     if cta_heading:
@@ -626,6 +765,7 @@ def render_page(page: dict, chrome: dict) -> str:
     callbar = chrome["callbar"]
     if kind in {"privacy-policy", "terms"}:
         callbar = callbar.replace('href="#estimate"', 'href="/contact/"')
+        callbar = callbar.replace('href="/#estimate"', 'href="/contact/"')
 
     return f"""<!DOCTYPE html>
 <html lang="en-US">
@@ -672,6 +812,7 @@ def render_page(page: dict, chrome: dict) -> str:
 
 <section class="page-title" aria-labelledby="h1">
   <div class="page-col">
+{crumb_html}
     <h1 id="h1">{inline(h1)}</h1>
 {intro_html}
   </div>
@@ -768,7 +909,45 @@ def build_all_pages(index_html: str) -> list[str]:
     return slugs
 
 
+def sitemap_meta(loc: str) -> tuple[str, str]:
+    """Return (changefreq, priority) for a sitemap URL."""
+    path = loc.replace(SITE_URL, "") or "/"
+    if path == "/":
+        return "weekly", "1.0"
+    if path in {"/services/", "/contact/", "/downers-grove-pest-calendar/"}:
+        return "weekly", "0.9"
+    if path.startswith("/pest-control-") or path.endswith("-naperville-il/"):
+        return "monthly", "0.8"
+    if any(
+        token in path
+        for token in (
+            "-control-",
+            "-treatment-",
+            "-inspection-",
+            "protection-plan",
+            "nest-removal",
+        )
+    ):
+        return "monthly", "0.9"
+    if path in {"/about/", "/privacy-policy/", "/terms/"}:
+        return "yearly", "0.5"
+    return "monthly", "0.7"
+
+
+def collect_sitemap_slugs(built_slugs: list[str]) -> list[str]:
+    ordered: list[str] = []
+    seen: set[str] = set()
+    for slug in [*built_slugs, *EXTRA_SITEMAP_SLUGS]:
+        if slug in seen or slug in REDIRECTED_SLUGS:
+            continue
+        if (ROOT / slug / "index.html").exists():
+            ordered.append(slug)
+            seen.add(slug)
+    return ordered
+
+
 def write_sitemap(slugs: list[str]) -> None:
+    today = date.today().isoformat()
     urls = [f"{SITE_URL}/"]
     urls.extend(f"{SITE_URL}/{slug}/" for slug in slugs)
     lines = [
@@ -776,8 +955,12 @@ def write_sitemap(slugs: list[str]) -> None:
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ]
     for loc in urls:
+        changefreq, priority = sitemap_meta(loc)
         lines.append("  <url>")
         lines.append(f"    <loc>{loc}</loc>")
+        lines.append(f"    <lastmod>{today}</lastmod>")
+        lines.append(f"    <changefreq>{changefreq}</changefreq>")
+        lines.append(f"    <priority>{priority}</priority>")
         lines.append("  </url>")
     lines.append("</urlset>")
     lines.append("")
@@ -789,6 +972,112 @@ def write_robots() -> None:
     text = f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n"
     (ROOT / "robots.txt").write_text(text, encoding="utf-8", newline="\n")
     print("wrote robots.txt")
+
+
+def inject_breadcrumbs_into_html(html: str, slug: str) -> str:
+    if 'class="breadcrumbs"' in html or slug in NO_BREADCRUMB:
+        return html
+    h1_match = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)
+    if not h1_match:
+        return html
+    h1 = re.sub(r"<[^>]+>", "", h1_match.group(1))
+    h1 = re.sub(r"\s+", " ", h1).strip()
+    crumbs = breadcrumb_items(slug, h1)
+    crumb_html = breadcrumbs_html(crumbs)
+    crumb_ld = breadcrumb_jsonld(slug, crumbs)
+
+    def insert_crumbs(m: re.Match) -> str:
+        return f'{m.group(1)}\n{crumb_html}\n{m.group(2)}'
+
+    html2, n = re.subn(
+        r'(<section class="page-title"[^>]*>\s*<div class="page-col">\s*)(<h1)',
+        insert_crumbs,
+        html,
+        count=1,
+        flags=re.S,
+    )
+    if not n:
+        return html
+    if 'BreadcrumbList' not in html2:
+        html2 = html2.replace("</head>", f"{crumb_ld}\n</head>", 1)
+    return html2
+
+
+def refresh_orphan_pages(chrome: dict, built_slugs: list[str]) -> None:
+    built = set(built_slugs)
+    header = chrome["header"].replace('href="#areas"', 'href="/#areas"')
+    for slug in EXTRA_SITEMAP_SLUGS:
+        path = ROOT / slug / "index.html"
+        if not path.exists() or slug in built:
+            continue
+        html = path.read_text(encoding="utf-8")
+        html = re.sub(
+            r"<header class=\"site-header\">.*?</header>",
+            header,
+            html,
+            count=1,
+            flags=re.S,
+        )
+        html = re.sub(
+            r"<footer class=\"site-footer\">.*?</footer>",
+            chrome["footer"],
+            html,
+            count=1,
+            flags=re.S,
+        )
+        html = re.sub(
+            r'<div class="callbar">.*?</div>',
+            chrome["callbar"],
+            html,
+            count=1,
+            flags=re.S,
+        )
+        if 'id="i-text"' not in html and 'id="i-phone"' in html:
+            html = html.replace(
+                '<symbol id="i-phone"',
+                '<symbol id="i-text" viewBox="0 0 24 24"><path d="M4 5h16v10H8l-4 4V5z"/></symbol>\n  <symbol id="i-phone"',
+                1,
+            )
+        html = inject_breadcrumbs_into_html(html, slug)
+        # Price guidance for Naperville termite page
+        if slug == "termite-control-naperville-il":
+            old = "The price depends on the treatment type, the size and layout of your home, how far the activity has spread and whether concrete has to be drilled. We give a clear quote after inspection."
+            new = "Most termite treatments in Naperville run about $800–$3,000+, depending on the method, home size, how far activity has spread and whether concrete has to be drilled. We give a clear written quote after inspection and before any work starts."
+            html = html.replace(old, new)
+        path.write_text(html, encoding="utf-8", newline="\n")
+        print("refreshed", slug + "/index.html")
+
+
+def append_shared_css() -> None:
+    css_path = ROOT / "assets" / "style.css"
+    if not css_path.exists():
+        return
+    css = css_path.read_text(encoding="utf-8")
+    marker = ".breadcrumbs{"
+    if marker in css:
+        return
+    # Keep shared chrome styles in the compiled CSS even when index has no <style>.
+    extra = """
+.breadcrumbs{margin:0 0 18px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px;font-size:.92rem;color:var(--slate)}
+.breadcrumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px}
+.breadcrumbs li{display:inline-flex;align-items:center;gap:8px}
+.breadcrumbs li:not(:last-child)::after{content:"/";color:var(--line);font-weight:700}
+.breadcrumbs a{color:var(--slate);text-decoration:none;font-weight:700}
+.breadcrumbs a:hover{color:var(--ink);text-decoration:underline}
+.breadcrumbs [aria-current="page"]{color:var(--ink);font-weight:700}
+.header-actions{display:none;align-items:center;gap:10px;margin-left:12px}
+.header-text{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.side-card .btn + .btn{margin-top:10px}
+@media (min-width:900px){
+  .header-actions{display:inline-flex}
+  .header-call{display:inline-flex}
+}
+@media (max-width:899px){
+  .callbar{grid-template-columns:1fr 1fr 1fr}
+}
+"""
+    css_path.write_text(css.rstrip() + "\n" + extra + "\n", encoding="utf-8", newline="\n")
+    print("appended breadcrumb/SMS styles to assets/style.css")
 
 
 def main() -> None:
@@ -803,10 +1092,14 @@ def main() -> None:
     else:
         print("index.html already uses shared CSS")
         index_html = original
+        append_shared_css()
+    chrome = extract_chrome(index_html)
     slugs = build_all_pages(index_html)
-    write_sitemap(slugs)
+    refresh_orphan_pages(chrome, slugs)
+    write_sitemap(collect_sitemap_slugs(slugs))
     write_robots()
 
 
 if __name__ == "__main__":
     main()
+
